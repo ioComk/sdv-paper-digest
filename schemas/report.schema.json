@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "partial",
+        "unavailable"
+      ]
+    },
+    "start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "searched": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "pattern": "^(arxiv:[0-9]{4}\\.[0-9]{4,5}|doi:10\\.[0-9]{4,9}/\\S+)$"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title_ja": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "affiliations": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "review": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "background": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "problem": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "difference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "claims": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "results": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "limits": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "application": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "readers": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reasons": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "published": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[a-zA-Z0-9.-]+/[^\\s<>]*$",
+            "format": "uri"
+          },
+          "github": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://github\\.com/[^\\s/]+/[^\\s/]+/?$",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[a-zA-Z0-9.-]+/[^\\s<>]*$",
+                  "format": "uri"
+                },
+                "relation": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "title",
+                "url",
+                "relation"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "novelty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 25
+              },
+              "utility": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 25
+              },
+              "reliability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "impact": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "relevance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              }
+            },
+            "required": [
+              "novelty",
+              "utility",
+              "reliability",
+              "impact",
+              "relevance"
+            ],
+            "additionalProperties": false
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 70,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "paper_id",
+          "version",
+          "doi",
+          "title",
+          "title_ja",
+          "affiliations",
+          "review",
+          "background",
+          "problem",
+          "method",
+          "difference",
+          "claims",
+          "results",
+          "evidence",
+          "limits",
+          "application",
+          "readers",
+          "reasons",
+          "published",
+          "url",
+          "github",
+          "authors",
+          "topics",
+          "summary",
+          "related",
+          "scores",
+          "score"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "start",
+    "end",
+    "searched",
+    "coverage",
+    "papers"
+  ],
+  "additionalProperties": false
+}

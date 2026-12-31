@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env*
+local/
+output/
+history*.json
+auth.json
+.serena/

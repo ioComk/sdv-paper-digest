@@ -1,0 +1,25 @@
+topics:
+  - name: SDV・車載ソフトウェア
+    enabled: true
+    keywords: [Software-Defined Vehicle, Software-Defined Vehicles, Automotive Software Architecture, Automotive Middleware, AUTOSAR, Zonal Architecture, Automotive OTA]
+  - name: AI × SDV
+    enabled: true
+    keywords: [Automotive AI, In-Vehicle LLM, In-Vehicle Agent, Vehicle Language Model, Automotive Software Engineering, Automotive Code Generation, Intelligent Cockpit, Vehicle Fault Diagnosis]
+  - name: コネクテッドカー
+    enabled: true
+    keywords: [Connected Vehicles, Connected Car, V2X, Internet of Vehicles, Vehicular Networks, Vehicle Digital Twin, Vehicle Teleoperation]
+  - name: 車両クラウド・分散システム
+    enabled: true
+    keywords: [Vehicular Edge Computing, Vehicle Cloud, Vehicular Cloud, Vehicular Federated Learning, Vehicular Computing, Vehicle Edge Intelligence]
+  - name: 数理最適化・制御理論
+    enabled: true
+    keywords: [Vehicle Optimal Control, Vehicle Motion Control, Vehicle Platooning, Vehicular Resource Allocation, Automotive Scheduling, In-Vehicle Networks, Vehicle Model Predictive Control]
+  - name: 数理的信頼性・安全性
+    enabled: true
+    keywords: [Automotive Safety, Automotive Reliability, Automotive Systems, Vehicle Safety Verification, Vehicle Safety Assurance, Safety-Critical Automotive, ISO 26262, Fault-Tolerant Vehicle Control]
+settings:
+  language: ja
+  max_papers_per_day: 5
+  lookback_hours: 48
+  exclude_duplicates: true
+  timezone: Asia/Tokyo
