@@ -5,7 +5,7 @@ import json
 import re
 import sys
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -68,27 +68,47 @@ def clean(text):
     return re.sub(r"([\\*_\[\]()!#|~" + chr(96) + r"])", r"\\\1", html.escape(" ".join(text.split())))
 
 
+def japan_time(value):
+    return datetime.fromisoformat(value).astimezone(timezone(timedelta(hours=9))).isoformat()
+
+
 def markdown(report):
     state = {"ok": "完了", "partial": "一部のみ確認", "unavailable": "検索不可"}[report["status"]]
-    lines = ["# SDV Paper Digest", f"{report['start']} 〜 {report['end']}",
+    lines = ["# SDV Paper Digest", f"{japan_time(report['start'])} 〜 {japan_time(report['end'])}",
              f"{state} · 調査 {report['searched']} 件 · 選出 {len(report['papers'])} 件",
              clean(report["coverage"])]
-    labels = dict(affiliations="所属", review="査読", background="背景", problem="課題",
-                  method="手法", difference="先行研究との差", claims="著者の主張",
-                  results="論文が報告した結果", evidence="確認範囲", limits="限界",
-                  application="設計への応用案（AIの考察）", readers="想定読者", reasons="採点理由")
     for p in report["papers"]:
-        lines += [f"## {clean(p['title_ja'])} · {p['score']}/100", clean(p["title"]),
-                  clean(" / ".join(p["topics"])), clean(", ".join(p["authors"])),
-                  clean(f"{p['published']} · {p['paper_id']} · 版 {p['version'] or '未確認'}"),
-                  "<" + p["url"] + ">", "DOI " + clean(p["doi"] or "未確認"),
-                  "\n".join("- " + clean(s) for s in p["summary"])]
+        lines += [
+            f"## {clean(p['title_ja'])} · {p['score']}/100",
+            clean(p["title"]),
+            clean("初回公開 " + japan_time(p["published"]) + " · " + " / ".join(p["topics"])),
+            "### 1. どんなもの？",
+            "\n".join("- " + clean(s) for s in p["summary"]),
+            "**著者の主張**　" + clean(p["claims"]),
+            "### 2. 先行研究と比べてどこがすごい？", clean(p["difference"]),
+            "### 3. 技術や手法のキモはどこ？", clean(p["method"]),
+            "### 4. どうやって有効だと検証した？", clean(p["results"]),
+            "**確認範囲**　" + clean(p["evidence"]),
+            "### 5. 議論はある？", clean(p["limits"]),
+            "### 6. 次に読むべき論文は？",
+        ]
+        for ref in p["related"]:
+            lines += [f"{clean(ref['title'])} <{ref['url']}>", clean(ref["relation"])]
+        lines += [
+            "### SDVへの応用案（AIの考察）", clean(p["application"]),
+            "**想定読者**　" + clean(p["readers"]),
+            "### 採点理由",
+            " · ".join(f"{label} {p['scores'][key]}" for key, label in (
+                ("novelty", "新規性"), ("utility", "実用性"), ("reliability", "信頼性"),
+                ("impact", "影響度"), ("relevance", "関連性"))),
+            clean(p["reasons"]),
+            "### 論文情報・リンク",
+            clean(", ".join(p["authors"])) + "（" + clean(p["affiliations"]) + "）",
+            clean(f"{p['paper_id']} · 版 {p['version'] or '未確認'} · 査読 {p['review']}"),
+            "DOI " + clean(p["doi"] or "未確認") + " · <" + p["url"] + ">",
+        ]
         if p["github"]:
             lines.append("<" + p["github"] + ">")
-        lines.extend(f"**{label}**　{clean(p[key])}" for key, label in labels.items())
-        lines.append(" · ".join(f"{k} {v}" for k, v in p["scores"].items()))
-        lines.append("### 関連研究")
-        lines.extend(f"{clean(r['title'])} <{r['url']}>\n\n{clean(r['relation'])}" for r in p["related"])
     return "\n\n".join(lines)
 
 

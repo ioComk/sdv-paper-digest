@@ -14,6 +14,21 @@ class DigestTests(unittest.TestCase):
         expected = (ROOT / "examples/report.md").read_text("utf8").strip()
         self.assertEqual(markdown(select(self.report)), expected)
 
+    def test_six_questions_per_paper(self):
+        other = deepcopy(self.p)
+        other.update(title="Other", paper_id="arxiv:9901.12345")
+        self.report.update(searched=2, papers=[self.p, other])
+        text = markdown(select(self.report))
+        questions = ["どんなもの？","先行研究と比べてどこがすごい？","技術や手法のキモはどこ？","どうやって有効だと検証した？","議論はある？","次に読むべき論文は？"]
+        expected = [f"### {i}. {q}" for i, q in enumerate(questions, 1)]
+        sections = text.split("\n## ")[1:]
+        self.assertEqual(len(sections), 2)
+        for section in sections:
+            headings = [line for line in section.splitlines() if line.startswith("### ")]
+            self.assertEqual(headings[:6], expected)
+            self.assertIn("AIの考察", headings[6])
+            self.assertIn(self.p["related"][0]["url"], section)
+
     def test_revision(self):
         old = deepcopy(self.report)
         self.p.update(version=2, title="New title")
